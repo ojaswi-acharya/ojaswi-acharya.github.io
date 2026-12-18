@@ -3,303 +3,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ojaswi Acharya | Cryptography</title>
-  <meta name="description" content="Portfolio of Ojaswi Acharya — PhD Candidate in Cryptography at UMass Amherst. Research in functional encryption, verifiable aggregation, privacy-preserving computation." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <meta property="og:title" content="Ojaswi Acharya | Cryptography" />
-  <meta property="og:description" content="PhD Candidate in Cryptography at UMass Amherst. Functional encryption, verifiable aggregation, privacy-preserving ML." />
+  <title>Ojaswi Acharya | Cryptographer</title>
+  <meta name="description" content="Ojaswi Acharya — cryptographer, PhD from UMass Amherst. Research in functional encryption, verifiable and secure aggregation, vector commitments, and threshold signatures." />
+
+  <meta property="og:title" content="Ojaswi Acharya | Cryptographer" />
+  <meta property="og:description" content="Cryptographer, PhD from UMass Amherst. Functional encryption, verifiable aggregation, privacy-preserving computation." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/img/photo.jpg" />
-  <meta name="theme-color" content="#0f172a" />
-  <style>
-    :root {
-  /* LIGHT — now the default */
-  --bg: #f6f8fb;
-  --bg-alt: #ffffff;
-  --card: #ffffff;
-  --text: #0f172a;   /* slate-900 */
-  --muted: #475569;  /* slate-600 */
-  --brand: #0ea5e9;  /* sky-500 */
-  --brand-2: #7c3aed;/* violet-600 */
-  --accent:#16a34a;
-  --ring: rgba(14,165,233,.25);
-  --shadow: 0 10px 25px rgba(2,6,23,.08);
-  --radius: 16px;
-}
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23fafaf9' text-anchor='middle'>OA</text></svg>" />
 
-/* DARK — applied when <html> has class="dark" */
-.dark {
-  --bg: #0b1020;
-  --bg-alt: #0f172a;
-  --card: #101928;
-  --text: #e5e7eb;   /* slate-200 */
-  --muted: #94a3b8;  /* slate-400 */
-  --brand: #38bdf8;  /* sky-400 */
-  --brand-2:#a78bfa; /* violet-400 */
-  --accent:#22c55e;
-  --ring: rgba(56,189,248,.35);
-  --shadow: 0 10px 35px rgba(0,0,0,.35);
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-      background: var(--bg); color: var(--text);
-      line-height:1.6;
-    }
-    a{color: var(--brand); text-decoration: none}
-    a:hover{opacity:.9; text-decoration: underline}
-    .container{max-width: 1000px; margin: 0 auto; padding: 0 20px}
-
-    /* NAV */
-    .skip{position:absolute;left:-9999px}
-    .skip:focus{left:12px; top:12px; background:var(--brand); color:#000; padding:.5rem .75rem; border-radius:8px}
-    header{position:sticky; top:0; z-index:100; backdrop-filter: blur(8px); background: color-mix(in oklab, var(--bg), transparent 40%); border-bottom: 1px solid color-mix(in oklab, var(--muted), transparent 85%)}
-    .nav{display:flex; align-items:center; justify-content:space-between; padding: .75rem 0}
-    .brand{display:flex; gap:.6rem; align-items:center; font-weight:700; letter-spacing:.2px}
-    .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
-    .nav a{color:var(--text); text-decoration:none}
-    .nav ul{display:flex; gap:1.1rem; list-style:none; padding:0; margin:0}
-    .nav a.link{color:var(--muted)}
-    .nav a.link[aria-current="page"], .nav a.link:hover{color:var(--text)}
-    .right{display:flex; gap:.6rem; align-items:center}
-
-    /* Buttons */
-    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.5rem .9rem; border-radius:999px; font-weight:600; border:1px solid color-mix(in oklab, var(--muted), transparent 70%); background: color-mix(in oklab, var(--card), transparent 0%); color:var(--text); box-shadow: var(--shadow); cursor:pointer; transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease}
-    .btn:hover{transform: translateY(-1px)}
-    .btn-ghost{background:transparent; box-shadow:none}
-    .btn-primary{background: var(--brand); color:#0b1020; border-color: color-mix(in oklab, var(--brand), black 20%)}
-    .btn-primary:hover{background: var(--brand-2); color:#fff; border-color: color-mix(in oklab, var(--brand-2), black 20%)}
-
-    /* HERO */
-    .hero{padding: 48px 0 24px}
-    .hero-card{display:grid; grid-template-columns: 140px 1fr; gap:24px; background: var(--card); border:1px solid color-mix(in oklab, var(--muted), transparent 80%); border-radius: var(--radius); padding:24px; box-shadow: var(--shadow)}
-    .avatar{width:140px; height:140px; border-radius:50%; object-fit:cover; border:2px solid color-mix(in oklab, var(--brand), transparent 50%)}
-    h1{font-family:"Playfair Display", serif; font-weight:700; font-size: clamp(28px, 4vw, 40px); line-height:1.2; margin:0}
-    .subtitle{color:var(--muted); margin:.35rem 0 1rem}
-    .tagline{font-size:1.05rem; margin:0 0 1rem}
-    .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin: .75rem 0 0}
-    .chip{font-size:.85rem; padding:.3rem .6rem; border-radius:999px; border:1px solid color-mix(in oklab, var(--muted), transparent 70%); color: var(--muted)}
-    .cta{display:flex; gap:.6rem; flex-wrap:wrap; margin-top: 1rem}
-
-    /* SECTION */
-    section{padding: 28px 0}
-    .section{background: var(--bg-alt); border:1px solid color-mix(in oklab, var(--muted), transparent 85%); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow)}
-    .section h2{margin:0 0 .5rem; font-size:1.4rem}
-    .section .lead{color:var(--muted); margin:0 0 1rem}
-
-    /* Lists */
-    .pubs{display:grid; gap:16px}
-    .pub{padding:16px; border-radius:12px; border:1px solid color-mix(in oklab, var(--muted), transparent 80%); background: color-mix(in oklab, var(--card), transparent 0%)}
-    .pub .title{font-weight:600}
-    .pub .meta{color:var(--muted); font-size:.95rem}
-    .pub .tags{margin-top:.5rem; display:flex; gap:.5rem; flex-wrap:wrap}
-    .tag{font-size:.78rem; padding:.25rem .55rem; border-radius:999px; font-weight:500; border:1px solid color-mix(in oklab, var(--brand), transparent 60%); background: color-mix(in oklab, var(--brand), white 78%); color: var(--bg); transition: background .15s ease, color .15s ease, border-color .15s ease}
-    .tag:hover{background: var(--brand); color:#fff; border-color: color-mix(in oklab, var(--brand), black 15%)}
-    .light .tag{background: color-mix(in oklab, var(--brand), white 85%); color: #0f172a; border-color: color-mix(in oklab, var(--brand), transparent 70%)}
-    .dark .tag {
-  /* tag styling when in dark mode */
-  background: color-mix(in oklab, var(--brand), white 78%);
-  color: var(--bg);
-  border-color: color-mix(in oklab, var(--brand), transparent 60%);
-}
-
-    /* Grid for two columns on wide screens */
-    .grid{display:grid; gap:20px}
-    @media (min-width: 880px){ .grid{grid-template-columns: 1.2fr .8fr} }
-
-    /* Footer */
-    footer{margin: 40px 0 24px; color: var(--muted); font-size:.95rem}
-
-    /* Utilities */
-    .muted{color:var(--muted)}
-    .spacer{height:10px}
-
-    /* Mobile tweaks */
-    @media (max-width: 640px){
-      .hero-card{grid-template-columns: 1fr}
-      .avatar{width:120px;height:120px}
-      .nav ul{display:none}
-    }
-  </style>
   <script>
-  // On load: prefer saved theme; otherwise default to LIGHT (no class).
-  (function () {
-    const saved = localStorage.getItem('theme');        // 'light' | 'dark' | null
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    // If user has a saved choice, use it. Otherwise, start LIGHT by default.
-    const startDark = saved ? saved === 'dark' : false; // set true to respect OS: prefersDark
-    document.documentElement.classList.toggle('dark', startDark);
-  })();
+    // Apply saved theme before paint to avoid a flash. Defaults to light.
+    (function () {
+      if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
 
-  function toggleTheme() {
-    const el = document.documentElement;
-    const isDark = el.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }
-</script>
-  <!-- Schema.org Person -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ojaswi Acharya",
-    "jobTitle": "PhD Candidate, Cryptography",
-    "affiliation": {"@type":"CollegeOrUniversity", "name":"UMass Amherst"},
+    "jobTitle": "Cryptographer",
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "University of Massachusetts Amherst"},
+      {"@type": "CollegeOrUniversity", "name": "Smith College"}
+    ],
     "email": "mailto:ojaswi.acharya101@gmail.com",
     "image": "assets/img/photo.jpg",
     "sameAs": [
-      "https://www.linkedin.com/in/ojaswi-acharya"
+      "https://www.linkedin.com/in/ojaswi-acharya",
+      "https://scholar.google.com/citations?user=RlDPiAEAAAAJ"
     ]
   }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="container nav" role="navigation" aria-label="Main">
-      <a href="#home" class="brand">
-        <span class="dot" aria-hidden="true"></span>
+
+  <!-- Inline icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Ojaswi Acharya, back to top">
+        <span class="brand-mark" aria-hidden="true">OA</span>
         <span>Ojaswi Acharya</span>
       </a>
       <nav aria-label="Primary">
-        <ul>
-          <li><a class="link" href="#about">About</a></li>
-          <li><a class="link" href="#research">Research</a></li>
-          <li><a class="link" href="#talks">Talks</a></li>
-          <li><a class="link" href="#teaching">Teaching</a></li>
-          <li><a class="link" href="#experience">Experience</a></li>
-          <li><a class="link" href="#contact">Contact</a></li>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#talks">Talks &amp; Awards</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <div class="right">
-        <a class="btn btn-ghost" href="#contact" title="Email">Email</a>
-        <button class="btn btn-primary" onclick="toggleTheme()" aria-label="Toggle light/dark">Toggle theme</button>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="mailto:ojaswi.acharya101@gmail.com">
+          <svg aria-hidden="true"><use href="#i-mail"/></svg>Get in touch
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main">
     <!-- HERO -->
     <section id="home" class="hero">
-      <div class="hero-card">
-        <img class="avatar" src="assets/img/photo.jpg" alt="Portrait of Ojaswi Acharya" />
+      <div class="container hero-grid">
         <div>
+          <span class="status"><span class="status-dot" aria-hidden="true"></span>Open to research &amp; industry roles</span>
           <h1>Ojaswi Acharya</h1>
-          <p class="subtitle">PhD in Cryptography — UMass Amherst</p>
-
+          <p class="role">Cryptographer <span>· PhD, UMass Amherst</span></p>
+          <p class="pitch">I design and prove secure cryptographic protocols for computing on sensitive data, with work spanning functional encryption, verifiable aggregation, vector commitments, and threshold signatures.</p>
           <div class="cta">
-            <!-- <a class="btn btn-primary" href="#" target="_blank" rel="noopener">Download CV</a> -->
-            <!-- <a class="btn btn-ghost" href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR ePrint</a> -->
-            <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=RlDPiAEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> 
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/ojaswi-acharya" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-primary" href="mailto:ojaswi.acharya101@gmail.com">
+              <svg aria-hidden="true"><use href="#i-mail"/></svg>Email me
+            </a>
+            <a class="btn" href="https://scholar.google.com/citations?user=RlDPiAEAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/ojaswi-acharya" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn
+            </a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/img/photo.jpg" alt="Portrait of Ojaswi Acharya" width="248" height="248" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container section-head reveal">
+        <div>
+          <p class="eyebrow">01 — About</p>
+          <h2>A bit about me</h2>
+        </div>
+        <div class="prose">
+          <p class="big">I recently completed my PhD at the <a href="https://www.cics.umass.edu/" target="_blank" rel="noopener">Manning College of Information &amp; Computer Sciences</a> at <strong>UMass Amherst</strong>, where I was advised by <a href="https://groups.cs.umass.edu/oneill/" target="_blank" rel="noopener">Adam O’Neill</a> and part of the Cryptography Lab. Before that, I studied at <strong>Smith College</strong>.</p>
+          <p>My research is in cryptography, with a focus on functional encryption, secure and verifiable aggregation, and threshold signatures. I've brought this work to industry through a research internship with MongoDB's Cryptography Research Group and invited talks at JPMorgan Chase and MongoDB.</p>
+          <ul class="chips" aria-label="Research interests">
+            <li>Functional encryption</li>
+            <li>Secure aggregation</li>
+            <li>Threshold signatures</li>
+            <li>Vector commitments</li>
+            <li>Privacy-preserving computation</li>
+          </ul>
+          <dl class="facts">
+            <div class="fact"><dt>Education</dt><dd>PhD, UMass Amherst<span>February 2026</span></dd></div>
+            <div class="fact"><dt>Undergrad</dt><dd>Smith College<span>Northampton, MA</span></dd></div>
+            <div class="fact"><dt>Based in</dt><dd>New York Metro Area<span>United States</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="section">
+      <div class="container section-head reveal">
+        <div>
+          <p class="eyebrow">02 — Research</p>
+          <h2>Selected publications</h2>
+        </div>
+        <div>
+          <ol class="pubs">
+            <li class="pub">
+              <div>
+                <div class="pub-venue">PETS 2025</div>
+                <h3 class="pub-title"><a href="https://eprint.iacr.org/2025/420" target="_blank" rel="noopener">Non-Interactive Verifiable Aggregation</a></h3>
+              </div>
+              <p class="pub-authors"><strong>O. Acharya</strong>, S. Biswas, W. Feng, A. O’Neill, A. Yerukhimovich</p>
+              <span class="pub-link" aria-hidden="true">ePrint<svg><use href="#i-arrow"/></svg></span>
+            </li>
+            <li class="pub">
+              <div>
+                <div class="pub-venue">IACR CiC 2025</div>
+                <h3 class="pub-title"><a href="https://eprint.iacr.org/2024/1857" target="_blank" rel="noopener">Access-Controlled Inner-Product Function-Revealing Encryption</a></h3>
+              </div>
+              <p class="pub-authors"><strong>O. Acharya</strong>, W. Feng, R. Langrehr, A. O’Neill</p>
+              <span class="pub-link" aria-hidden="true">ePrint<svg><use href="#i-arrow"/></svg></span>
+            </li>
+            <li class="pub">
+              <div>
+                <div class="pub-venue">SCN 2024</div>
+                <h3 class="pub-title"><a href="https://eprint.iacr.org/2024/680" target="_blank" rel="noopener">Universal Vector Commitments</a></h3>
+              </div>
+              <p class="pub-authors"><strong>O. Acharya</strong>, F. Baldimtsi, S. D. Gordon, D. McVicker, A. Yadav</p>
+              <span class="pub-link" aria-hidden="true">ePrint<svg><use href="#i-arrow"/></svg></span>
+            </li>
+          </ol>
+          <a class="more-link" href="https://scholar.google.com/citations?user=RlDPiAEAAAAJ&amp;hl=en" target="_blank" rel="noopener">All publications on Google Scholar →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container section-head reveal">
+        <div>
+          <p class="eyebrow">03 — Experience</p>
+          <h2>Where I've worked</h2>
+        </div>
+        <ol class="timeline">
+          <li class="tl-item">
+            <div class="tl-when">Summer 2025</div>
+            <p class="tl-role">Research Intern, Cryptography Research Group</p>
+            <p class="tl-org">MongoDB</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-when">2019 – 2025</div>
+            <p class="tl-role">Teaching Assistant</p>
+            <p class="tl-org">Manning CICS, UMass Amherst</p>
+            <ul class="tl-sub" aria-label="Courses">
+              <li>Applied Cryptography (CS 466)</li>
+              <li>Introduction to Algorithms (CS 311)</li>
+              <li>Advanced Algorithms (CS 611)</li>
+              <li>Secure Distributed Systems (CS 461/661)</li>
+            </ul>
+          </li>
+          <li class="tl-item">
+            <div class="tl-when">Summer 2022</div>
+            <p class="tl-role">Visiting Researcher, hosted by Dr. Dov Gordon</p>
+            <p class="tl-org">George Mason University</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-when">Summer 2019</div>
+            <p class="tl-role">Counselor, Number Theory &amp; Abstract Algebra</p>
+            <p class="tl-org">Ross Mathematics Program</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TALKS & AWARDS -->
+    <section id="talks" class="section">
+      <div class="container section-head reveal">
+        <div>
+          <p class="eyebrow">04 — Recognition</p>
+          <h2>Talks &amp; awards</h2>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Invited talks</h3>
+            <ul class="rows">
+              <li class="row">
+                <div class="row-when">Dec 2024</div>
+                <div><p class="row-title">Non-Interactive Verifiable Aggregation</p><p class="row-meta">AlgoCrypt Seminar, JPMorgan Chase Research</p></div>
+              </li>
+              <li class="row">
+                <div class="row-when">Apr 2024</div>
+                <div><p class="row-title">Inner-Product Function-Revealing Encryption</p><p class="row-meta">Crypto Research Seminar, MongoDB</p></div>
+              </li>
+              <li class="row">
+                <div class="row-when">Jun 2023</div>
+                <div><p class="row-title">DEANN: Outsourcing Approximate Nearest Neighbor Search via IP-FRE</p><p class="row-meta">Dept. of Computer Science, ETH Zürich</p></div>
+              </li>
+            </ul>
+          </div>
+          <div id="awards">
+            <h3>Awards</h3>
+            <ul class="rows">
+              <li class="row">
+                <div class="row-when">2025</div>
+                <div><p class="row-title">Thesis Proposal Writing Fellowship</p><p class="row-meta">Manning CICS, UMass Amherst</p></div>
+              </li>
+              <li class="row">
+                <div class="row-when">2021–22</div>
+                <div><p class="row-title">Outstanding Teaching Assistant Award</p><p class="row-meta">Manning CICS, UMass Amherst</p></div>
+              </li>
+              <li class="row">
+                <div class="row-when">2017</div>
+                <div><p class="row-title">Suzan Rose Benedict Prize</p><p class="row-meta">Smith College</p></div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT + SIDEBAR GRID -->
-    <section id="about" class="grid">
-      <article class="section" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <p class="lead">I am a recent PhD graduate from the <a href="https://www.cics.umass.edu/" target="_blank" rel="noopener">Manning College of Information & Computer Sciences</a> at <strong>UMass Amherst</strong>, advised by <a href="https://groups.cs.umass.edu/oneill/" target="_blank" rel="noopener">Adam O’Neill</a> and affiliated with the Cryptography Lab. Previously, I completed my undergraduate degree at Smith College.</p>
-        <p>My research interests lie within the field of Cryptography including functional encryption, secure aggregation and threshold signatures. </p>
-      </article>
-      <aside class="section" aria-label="At a glance">
-        <h2>At a glance</h2>
-        <ul>
-          <li><strong>Location:</strong> New York Metro Area (USA)</li>
-          <li><strong>Email:</strong> <a href="mailto:ojaswi.acharya101@gmail.com">ojaswi.acharya101@gmail.com</a></li>
-          <li><strong>Graduation date:</strong> February 2026</li>
-        </ul>
-      </aside>
-    </section>
-
-    <!-- RESEARCH -->
-    <section id="research" class="section" aria-labelledby="research-title">
-      <h2 id="research-title">Selected Publications</h2>
-      <div class="pubs">
-        <div class="pub">
-          <div class="title">Non-Interactive Verifiable Aggregation</div>
-          <div class="meta">O. Acharya, S. Biswas, W. Feng, A. O’Neill, A. Yerukhimovich — <strong>PETS 2025</strong></div>
-          <div class="tags"><a class="tag" href="https://eprint.iacr.org/2025/420" target="_blank" rel="noopener">Link</a></div> 
-        </div>
-        <div class="pub">
-          <div class="title">Access-Controlled Inner-Product Function-Revealing Encryption</div>
-          <div class="meta">O. Acharya, W. Feng, R. Langrehr, A. O’Neill — <strong>IACR CiC 2025</strong></div>
-          <div class="tags"><a class="tag" href="https://eprint.iacr.org/2024/1857" target="_blank" rel="noopener">Link</a></div>
-        </div>
-        <div class="pub">
-          <div class="title">Universal Vector Commitments</div>
-          <div class="meta">O. Acharya, F. Baldimtsi, S. D. Gordon, D. McVicker, A. Yadav — <strong>SCN 2024</strong></div>
-          <div class="tags"><a class="tag" href="https://eprint.iacr.org/2024/680" target="_blank" rel="noopener">Link</a></div>
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container reveal">
+        <div class="contact-card">
+          <div>
+            <h2>Let's talk.</h2>
+            <p>I'm looking for research and engineering roles in applied cryptography and privacy. Email is the best way to reach me.</p>
+          </div>
+          <div class="cta">
+            <a class="btn btn-primary" href="mailto:ojaswi.acharya101@gmail.com">
+              <svg aria-hidden="true"><use href="#i-mail"/></svg>ojaswi.acharya101@gmail.com
+            </a>
+            <a class="btn" href="https://www.linkedin.com/in/ojaswi-acharya" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn
+            </a>
+          </div>
         </div>
       </div>
-      <div class="spacer"></div>
-    </section>
-
-    <!-- TALKS & TEACHING as split grid -->
-    <section class="grid">
-      <article id="talks" class="section" aria-labelledby="talks-title">
-        <h2 id="talks-title">Invited Talks</h2>
-        <ul>
-          <li><strong>Dec 2024</strong> — Non-Interactive Verifiable Aggregation (NIVA), AlgoCrypt Seminar, JPMorgan Chase Research.</li>
-          <li><strong>Apr 2024</strong> — Inner Product Function Revealing Encryption, Crypto Research Seminar, MongoDB.</li>
-          <li><strong>Jun 2023</strong> — DEANN: Outsourcing Approximate Nearest Neighbor Search via IP-FRE, Dept. of Computer Science, ETH Zürich.</li>
-        </ul>
-      </article>
-    </section>
-
-    <!-- EXPERIENCE & AWARDS -->
-    <section class="grid">
-      <article id="experience" class="section" aria-labelledby="exp-title">
-        <h2 id="exp-title">Experience</h2>
-        <ul>
-          <li><strong>2025</strong> — Summer Research Intern, Cryptography Research Group, MongoDB.</li>
-          <li><strong>2019–2025</strong> — Teaching Assistant, UMass CICS
-            <ul>
-          <li>Applied Cryptography (COMPSCI 466)</li>
-          <li>Introduction to Algorithms (COMPSCI 311)</li>
-          <li>Advanced Algorithms (COMPSCI 611)</li>
-          <li>Secure Distributed Systems (COMPSCI 461/661)</li>
-        </ul>
-            
-          </li>
-          <li><strong>2022</strong> — Summer Research Visit, Dr. Dov Gordon, George Mason University.</li>
-          <li><strong>2019</strong> — Counselor, Theory & Abstract Algebra, Ross Mathematics Program Number.</li>
-        </ul>
-      </article>
-      <aside id="awards" class="section" aria-labelledby="awards-title">
-        <h2 id="awards-title">Awards</h2>
-        <ul>
-          <li><strong>2025</strong> — Thesis Proposal Writing Fellowship, Manning CICS, UMass Amherst.</li>
-          <li><strong>2021–2022</strong> — Outstanding Teaching Assistant Award, Manning CICS, UMass Amherst.</li>
-          <li><strong>2017</strong> — Suzan Rose Benedict Prize, Smith College.</li>
-        </ul>
-      </aside>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p><strong>Email:</strong> <a href="mailto:ojaswi.acharya101@gmail.com">ojaswi.acharya101@gmail.com</a></p>
-      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ojaswi-acharya" target="_blank" rel="noopener">ojaswi-acharya</a></p>
     </section>
   </main>
 
-  <footer class="container">
-    <hr style="border-color: color-mix(in oklab, var(--muted), transparent 70%)" />
-    <footer>
-      © <span id="y"></span> Ojaswi Acharya
-    </footer>
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="y">2026</span> Ojaswi Acharya</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
   </footer>
 
   <script>
-    // Year
-    document.getElementById('y').textContent = new Date().getFullYear();
+    (function () {
+      var root = document.documentElement;
+
+      // Year
+      document.getElementById('y').textContent = new Date().getFullYear();
+
+      // Theme toggle
+      var toggle = document.getElementById('theme-toggle');
+      function syncLabel() {
+        toggle.setAttribute('aria-label', root.classList.contains('dark') ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      syncLabel();
+      toggle.addEventListener('click', function () {
+        var dark = root.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        syncLabel();
+      });
+
+      // Header border once scrolled
+      var header = document.querySelector('.site-header');
+      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      if (!('IntersectionObserver' in window)) return;
+
+      // Highlight the nav link for the section in view
+      var links = {};
+      document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || !links[e.target.id]) return;
+          Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+      // Fade sections in as they scroll into view
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var reveal = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+    })();
   </script>
 </body>
 </html>
