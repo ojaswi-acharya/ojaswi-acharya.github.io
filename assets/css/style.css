@@ -276,6 +276,16 @@ img { max-width: 100%; display: block; }
 .pub:hover .pub-link { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--accent-soft); }
 .pub:hover .pub-link svg { transform: translate(2px, -2px); }
 
+.pubs-note { margin: 0 0 1rem; color: var(--faint); font-size: .88rem; font-style: italic; }
+.pub-badge {
+  font-family: var(--font-sans); font-size: .7rem; font-weight: 600; letter-spacing: 0;
+  padding: .1rem .5rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok);
+}
+.chips-plain { margin-top: 0; }
+.chips-plain li { background: var(--surface-2); color: var(--text); border-color: var(--line); }
+.h3-gap { margin-top: 2rem !important; }
+
 .more-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1.25rem; font-weight: 550; font-size: .95rem; }
 
 /* ==========================================================================
